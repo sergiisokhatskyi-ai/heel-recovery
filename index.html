@@ -242,7 +242,7 @@ function speakPhase(){
 }
 function voiceFailed(){voiceJob=null;voiceOn=false;narr.textContent=strings[6];narr.setAttribute('aria-pressed','false');$('voiceStatus').textContent=strings[16]}
 function showTime(t,force=false){
- walkTime=Math.min(21,Math.max(0,t));slider.value=Math.round(walkTime*100);
+ let prev=walkTime;walkTime=Math.min(21,Math.max(0,t));slider.value=Math.round(walkTime*100);
  let j=phaseAt(walkTime);
  if(phase!==j||force){
  phase=j;$('walkHeading').textContent=W[1][phase];$('walkText').textContent=W[2][phase];
@@ -252,7 +252,7 @@ function showTime(t,force=false){
  slider.setAttribute('aria-valuetext',W[1][phase]);
  if(autoLoad)speakPhase()
  }
- dirty=true
+ if(force||[3.5,9,15].some((x,i)=>Math.max(prev,walkTime)>=x&&Math.min(prev,walkTime)<[5.5,11.5,17.8][i]))dirty=true
 }
 function toggleRun(play){
  autoLoad=play;tickTime=null;
@@ -264,8 +264,8 @@ function toggleRun(play){
 function updateWalk(t){
  if(!autoLoad)return;
  if(tickTime===null)tickTime=t;
- let next=walkTime+Math.min(120,t-tickTime)/1000*(slow?.5:1);tickTime=t;
- if(voiceJob&&(phaseAt(next)!==phase||next>=21))return;
+ let next=walkTime+Math.max(0,t-tickTime)/1000*(slow?.5:1);tickTime=t;
+ if(voiceJob&&(phaseAt(next)!==phase||next>=21)){showTime([3.49,8.99,14.99,20.99][phase]);return}
  showTime(next);if(walkTime>=21)toggleRun(false)
 }
 function mode(isWalk){
@@ -381,7 +381,7 @@ function speakPhase(){
 }
 function voiceFailed(){voiceJob=null;voiceOn=false;narr.textContent=strings[6];narr.setAttribute('aria-pressed','false');$('voiceStatus').textContent=strings[16]}
 function showTime(t,force=false){
- walkTime=Math.min(21,Math.max(0,t));slider.value=Math.round(walkTime*100);
+ let prev=walkTime;walkTime=Math.min(21,Math.max(0,t));slider.value=Math.round(walkTime*100);
  let j=phaseAt(walkTime);
  if(phase!==j||force){
  phase=j;$('walkHeading').textContent=W[1][phase];$('walkText').textContent=W[2][phase];
@@ -391,7 +391,7 @@ function showTime(t,force=false){
  slider.setAttribute('aria-valuetext',W[1][phase]);
  if(autoLoad)speakPhase()
  }
- dirty=true
+ if(force||[3.5,9,15].some((x,i)=>Math.max(prev,walkTime)>=x&&Math.min(prev,walkTime)<[5.5,11.5,17.8][i]))dirty=true
 }
 function toggleRun(play){
  autoLoad=play;tickTime=null;
@@ -403,8 +403,8 @@ function toggleRun(play){
 function updateWalk(t){
  if(!autoLoad)return;
  if(tickTime===null)tickTime=t;
- let next=walkTime+Math.min(120,t-tickTime)/1000*(slow?.5:1);tickTime=t;
- if(voiceJob&&(phaseAt(next)!==phase||next>=21))return;
+ let next=walkTime+Math.max(0,t-tickTime)/1000*(slow?.5:1);tickTime=t;
+ if(voiceJob&&(phaseAt(next)!==phase||next>=21)){showTime([3.49,8.99,14.99,20.99][phase]);return}
  showTime(next);if(walkTime>=21)toggleRun(false)
 }
 function mode(isWalk){
@@ -520,7 +520,7 @@ function speakPhase(){
 }
 function voiceFailed(){voiceJob=null;voiceOn=false;narr.textContent=strings[6];narr.setAttribute('aria-pressed','false');$('voiceStatus').textContent=strings[16]}
 function showTime(t,force=false){
- walkTime=Math.min(21,Math.max(0,t));slider.value=Math.round(walkTime*100);
+ let prev=walkTime;walkTime=Math.min(21,Math.max(0,t));slider.value=Math.round(walkTime*100);
  let j=phaseAt(walkTime);
  if(phase!==j||force){
  phase=j;$('walkHeading').textContent=W[1][phase];$('walkText').textContent=W[2][phase];
@@ -530,7 +530,7 @@ function showTime(t,force=false){
  slider.setAttribute('aria-valuetext',W[1][phase]);
  if(autoLoad)speakPhase()
  }
- dirty=true
+ if(force||[3.5,9,15].some((x,i)=>Math.max(prev,walkTime)>=x&&Math.min(prev,walkTime)<[5.5,11.5,17.8][i]))dirty=true
 }
 function toggleRun(play){
  autoLoad=play;tickTime=null;
@@ -542,8 +542,8 @@ function toggleRun(play){
 function updateWalk(t){
  if(!autoLoad)return;
  if(tickTime===null)tickTime=t;
- let next=walkTime+Math.min(120,t-tickTime)/1000*(slow?.5:1);tickTime=t;
- if(voiceJob&&(phaseAt(next)!==phase||next>=21))return;
+ let next=walkTime+Math.max(0,t-tickTime)/1000*(slow?.5:1);tickTime=t;
+ if(voiceJob&&(phaseAt(next)!==phase||next>=21)){showTime([3.49,8.99,14.99,20.99][phase]);return}
  showTime(next);if(walkTime>=21)toggleRun(false)
 }
 function mode(isWalk){
