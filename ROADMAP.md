@@ -24,3 +24,10 @@ Use NHS advice for UK referral and urgent care. Separate guidance from trial res
 - Revisit evidence in June 2027 or earlier if the guidance changes. Check NHS pathways, new sham-controlled trials, links, accessibility and summaries in all three languages.
 - Test native Android and iOS speech, print/PDF, local storage and reduced-motion behaviour. Browser previews alone cannot verify device behaviour.
 - Use aggregate search performance if the owner enables it. Do not transmit pain scores or diary entries for marketing.
+
+## Follow-up checks
+
+- [Mobile and playback fixes](https://github.com/sergiisokhatskyi-ai/heel-recovery/commit/42a2723d832e6557c8223ec5c1e97036811c7b7d) address a clipped navigation row on narrow screens and a blank initial video frame. A live test confirmed the Russian MP4 started on the first click and advanced. Selecting another exercise returned to its initial diagram.
+- The Ukrainian form rejected missing values. Local tests in all three languages retained a recorded zero and excluded missing days. No real health data was entered into the public test.
+- The public guide now includes UK NICE guidance alongside more recent evidence and explicitly identifies uncertainty in the benefits of paid interventions. The share button copies only the public URL and language.
+- A 12-week exercise example is distinct from the two-week review point for persistent symptoms. Eligibility, dosage, other diagnoses and procedure decisions remain clinical questions.
