@@ -101,6 +101,22 @@ nav div+div a{letter-spacing:-.02em;border-radius:6px;background:#f0f3fb;padding
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 #guideLinks span{overflow-wrap:anywhere}.study .refs{display:flex;flex-wrap:wrap;gap:0 9px}#today .appt{margin:10px 0}.study summary:focus-visible,summary:focus-visible{outline:3px solid #e37b2d;outline-offset:4px}#exercises .note{overflow-wrap:anywhere}footer summary{font-size:16px;color:#1a305f}#exerciseHold{padding:16px;border-radius:16px;background:white}#exerciseHold a{display:inline-block;margin-top:8px}.score{max-width:100%}
 @media(max-width:820px){.cover img{width:100%;margin-inline:0;mask-image:linear-gradient(transparent,#000 12%,#000 81%,transparent),linear-gradient(90deg,transparent 18%,black 28%,black 72%,transparent 82%);mask-composite:intersect}.cover .actions a{font-size:13px}nav div+div a{min-height:29px}}
+#cameraBar{display:flex;gap:4px;padding:4px;border-radius:14px;background:#edf1fa;margin:14px 0 0}
+#cameraBar button{flex:1;padding:9px 3px;border:0;color:#162752;background:transparent;font-size:clamp(12px,1.35vw,15px);line-height:1.2}
+#cameraBar button[aria-pressed=true]{background:#182951;color:#fff}
+#motionStage{display:grid;grid-template-columns:33% 67%;background:radial-gradient(ellipse at 73% 30%,#fff,#dbe8f2 69%,#c6d6e4);container-type:inline-size}
+#motionStage[hidden],#cameraBar[hidden]{display:none}
+#motionStage .motionPhoto{min-width:0}
+#motionStage #poseCanvas{width:100%;height:auto;aspect-ratio:1.11;cursor:grab;touch-action:none;display:block}
+#poseCanvas:active{cursor:grabbing}
+.motionCaption{background:#132348;color:white;padding:clamp(13px,3cqw,26px);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.motionCaption small{color:#acdaff;font-weight:650;line-height:1.35;font-size:clamp(12px,2cqw,16px)}
+.motionCaption strong{font-size:clamp(16px,3.3cqw,27px);line-height:1.18;letter-spacing:-.025em;overflow-wrap:anywhere}
+.motionCaption b{font-size:clamp(22px,5cqw,42px);font-variant-numeric:tabular-nums}
+.meter3{height:5px;background:#40547b;border-radius:3px;overflow:hidden}.meter3 i{display:block;background:#caff62;transform-origin:left;height:100%}
+.rotateBar{display:flex;justify-content:center;align-items:center;gap:9px;padding:3px 5px 9px;color:#314b65;font-size:13px;text-align:center;line-height:1.2}
+.rotateBar button{font-size:21px;line-height:1;padding:6px 10px;background:white;color:#18365a;border:none}
+@container (max-width:520px){#motionStage .motionPhoto{grid-column:1/-1;grid-row:1}#motionStage .motionCaption{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}.motionCaption>div{grid-row:1/3;grid-column:2;min-width:56px}.motionCaption b{font-size:21px}.motionCaption strong{font-size:16px}.rotateBar{font-size:12px}}
 </style><meta property="og:image" content="https://sergiisokhatskyi-ai.github.io/heel-recovery/cover.webp"><meta property="og:type" content="website"><meta name="referrer" content="no-referrer"><link rel="icon" href="cover.webp"></head><body><div id="app"><header><nav><div class="brand">Step by step</div><div><a href="#urgent">Start here</a><a href="#evidence">Evidence</a><a href="#exercises">Exercises</a><a href="#plan">Plan</a><a href="#journal">Diary</a><a href="#anatomy">3D</a></div><select id="language"></select></nav></header><main><section class="cover"><small>Heel pain · Adult guide</small><h1>Heel pain on<br>first steps?</h1><img alt="" id="glassFoot" src="cover.webp" fetchpriority="high"><p>Make the first steps easier, stay active and weigh up treatment options before spending money.</p><div class="actions"><a href="#urgent">Check symptoms ↓</a><a href="#evidence">What helps ↗</a></div></section>
  <aside id="urgent" class="alert"><b>Get urgent help</b>Unable to walk, heard a snap during injury or have a hot swollen foot? Skip the exercises and seek urgent help.<details><summary>Check other urgent signs</summary><p>Contact local urgent care for severe pain after injury, deformity, a grinding or popping sound, inability to walk, stand on tiptoe or climb stairs, swelling with bruising around the calf and ankle, or pain that makes you faint, dizzy or sick. A hot, red, painful swollen foot also needs urgent assessment, especially with fever. In England contact NHS 111.</p><div class="refs"><a href="https://www.nhs.uk/symptoms/foot-pain/heel-pain/" target="_blank" rel="noopener noreferrer">NHS ↗</a><a href="https://111.nhs.uk/" target="_blank" rel="noopener noreferrer">NHS 111 ↗</a></div></details></aside><section id="start"><h2>Which sounds most familiar?</h2><p class="lead">Choose a description for a next step. This guide cannot diagnose the cause.</p><div class="choices"><button aria-pressed="true" aria-controls="route" data-situation="0">Under the heel after rest</button><button aria-pressed="false" aria-controls="route" data-situation="1">Somewhere else</button><button aria-pressed="false" aria-controls="route" data-situation="2">It isn’t improving</button></div><div id="route" aria-live="polite"><div ><p>Pain under the heel or arch that eases after the first few steps and returns after prolonged walking is common in plantar fasciitis. If no warning signs apply, try the gentle steps below.</p><a href="#today">What to do today →</a></div><div hidden><p>Pain behind the heel near the Achilles, burning, tingling or pain at rest may have a different cause. Put these exercises on hold until assessed. Note where and when it hurts and speak to a clinician.</p><a href="#visit">Prepare for a visit →</a></div><div hidden><p>If two weeks of self-care haven’t helped, book a GP appointment. If you have tried exercises, review the diagnosis and load before paying for procedures. Bring a record of first-step and walking pain.</p><a href="#visit">Prepare for a visit →</a></div></div><p class="note">Contact a GP now if pain is severe, limits daily life, gets worse or keeps returning, or if you have numbness, tingling or diabetes. Don’t wait two weeks in these cases.</p><details id="visit" class="appt"><summary>Prepare for a visit</summary><p>Note when pain started, its exact location, walking tolerance, changes in load or shoes, injuries, medicines and treatments tried. Ask what else could cause the pain and when to return sooner.</p><a href="#consult">Summary for your appointment →</a></details></section>
  <section id="today"><h2>What to do today</h2><p class="lead">Improvement is usually gradual. See a GP if two weeks of self-care haven’t helped.</p><div class="cards"><article><strong>01</strong><h3>Before standing</h3><p>Sit with the sore foot across your opposite thigh. Gently draw the toes towards the shin until the arch stretches slightly. Try 10 seconds, then release. Stop for sharp pain.</p><a href="#exercises">Watch the stretch →</a></article><article><strong>02</strong><h3>During the day</h3><p>Wear comfortable shoes with heel cushioning and arch support. Split long walks into shorter ones. Avoid bare feet on hard floors. For temporary relief try a cold pack through a towel for 10–15 minutes if sensation and circulation are normal.</p><a href="#evidence">Compare options →</a></article><article><strong>03</strong><h3>Tomorrow morning</h3><p>Score first-step and walking pain from 0 to 10. Scale back if the next morning feels noticeably worse. If it feels better, resist the urge to double your distance.</p><a href="#journal">Open diary →</a></article></div><div class="refs"><a href="https://www.nhs.uk/conditions/plantar-fasciitis/" target="_blank" rel="noopener noreferrer">NHS · Plantar fasciitis ↗</a><a href="https://doi.org/10.2519/jospt.2023.0303" target="_blank" rel="noopener noreferrer">JOSPT · 2023 ↗</a></div><details class="appt"><summary>How soon could it improve?</summary><p>Comfortable shoes, walking breaks and cold packs may ease symptoms temporarily. Full recovery can take months. Compare first steps and comfortable walking time each week. See a GP if two weeks of self-care have not helped. You do not need to finish a 12-week plan first.</p><a href="https://www.leicspart.nhs.uk/wp-content/uploads/2026/11/LPT-CHSMSK36-Plantar-Fasciopathy.pdf#page=14" target="_blank" rel="noopener noreferrer">NHS ↗</a></details><details class="appt"><summary>What can I ask a pharmacist today?</summary><p>If pain makes walking difficult, ask a pharmacist about suitable pain relief and whether a heel pad might help. Mention medicines, allergies and health conditions. Avoid suddenly increasing activity just because pain has eased.</p><a href="https://www.nhs.uk/conditions/plantar-fasciitis/" target="_blank" rel="noopener noreferrer">NHS ↗</a></details></section><section id="evidence"><div class="eyebrow">Relief and recovery · 19.12.2026</div><h2>What actually helps?</h2><p class="lead">Start with comfortable footwear, adjusting activity and gentle stretches. For help over the next few days, ask about taping. No treatment guarantees a quick recovery.</p><div class="filterBar"><button aria-pressed="true" data-filter="0">All options</button><button aria-pressed="false" data-filter="1">First steps</button><button aria-pressed="false" data-filter="2">Add-ons</button><button aria-pressed="false" data-filter="3">Persistent pain</button></div><details class="study" data-cat="1" id="study-1"><summary><strong>Activity and footwear</strong><span>Adapt the activity that hurts most today.</span></summary><p>If continuous walking brings pain back, try shorter outings with breaks. Alternate standing with sitting at work. Keep comfortable activities such as swimming. Let tolerance guide the distance.</p><p><strong>Ask at your appointment</strong> · How could I change my workday to reduce evening pain?</p><div class="refs"><a href="https://www.nhs.uk/conditions/plantar-fasciitis/" target="_blank" rel="noopener noreferrer">NHS ↗</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8458083/" target="_blank" rel="noopener noreferrer">BJSM · 2021 ↗</a></div></details><details class="study" data-cat="1" id="study-2"><summary><strong>Foot and calf stretching</strong><span>Try before getting out of bed if the first steps hurt.</span></summary><p>JOSPT recommends stretching the fascia and calf. An example for the fascia is up to ten 10-second holds if comfortable. A 2026 review comparing exercise with no exercise found just 3 eligible trials with 146 participants. The size of the benefit remains uncertain, so a precise time to relief cannot be promised.</p><p><strong>Ask at your appointment</strong> · Where should I feel the stretch and how can I make it easier?</p><div class="refs"><a href="https://doi.org/10.2519/jospt.2023.0303" target="_blank" rel="noopener noreferrer">JOSPT · 2023 ↗</a><a href="https://richtlijnendatabase.nl/richtlijn/fasciopathie_plantaris/oefentherapie_-_fasciopathie_plantaris.html" target="_blank" rel="noopener noreferrer">NL · 2026 ↗</a><a href="https://doi.org/10.1016/j.msksp.2026.103644" target="_blank" rel="noopener noreferrer">MSK Science & Practice · 2026 ↗</a></div></details><details class="study" data-cat="1" id="study-3"><summary><strong>Foot taping</strong><span>Short-term relief while adjusting activity.</span></summary><p>Ask a physiotherapist to demonstrate taping. A 2023 review estimated about 21 points less short-term pain on a 100-point scale versus controls. The 95% confidence interval ranged from 4 to 39 points. Certainty was low and lasting benefits remain unclear.</p><p><strong>Ask at your appointment</strong> · Is tape suitable for my skin and how do I remove it safely?</p><div class="refs"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8458083/" target="_blank" rel="noopener noreferrer">BJSM · 2021 ↗</a><a href="https://doi.org/10.2519/jospt.2023.0303" target="_blank" rel="noopener noreferrer">JOSPT · 2023 ↗</a><a href="https://pubmed.ncbi.nlm.nih.gov/37620126/" target="_blank" rel="noopener noreferrer">PubMed · 37620126 ↗</a></div></details><details class="study" data-cat="1" id="study-4"><summary><strong>Strength training</strong><span>Build tolerance gradually when movement is comfortable.</span></summary><p>Dutch guidance from 2026 suggests daily stretching or progressive strengthening every other day for at least 12 weeks. In a trial of 180 adults, adding heavy slow heel raises to advice and a heel cup did not show clear extra pain relief. You need not start with heavy weights.</p><p><strong>Ask at your appointment</strong> · How will I know when to move from seated to standing raises?</p><div class="refs"><a href="https://richtlijnendatabase.nl/richtlijn/fasciopathie_plantaris/oefentherapie_-_fasciopathie_plantaris.html" target="_blank" rel="noopener noreferrer">NL · 2026 ↗</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10579183/" target="_blank" rel="noopener noreferrer">BJSM · 2023 ↗</a></div></details><details class="study" data-cat="2" id="study-5"><summary><strong>Insoles and heel cups</strong><span>An option alongside other care if walking is still uncomfortable.</span></summary><p>A 2023 review found an average short-term pain difference of 12 points out of 100 favouring custom orthoses over controls, with moderate certainty. This comparison does not establish superiority over off-the-shelf inserts. JOSPT advises against relying on orthoses alone.</p><p><strong>Ask at your appointment</strong> · Could I try an inexpensive insert in my own shoes first?</p><div class="refs"><a href="https://doi.org/10.2519/jospt.2023.0303" target="_blank" rel="noopener noreferrer">JOSPT · 2023 ↗</a><a href="https://pubmed.ncbi.nlm.nih.gov/37620126/" target="_blank" rel="noopener noreferrer">PubMed · 37620126 ↗</a></div></details><details class="study" data-cat="2" id="study-6"><summary><strong>Night splint</strong><span>For consistent first-step pain in the morning.</span></summary><p>JOSPT recommends a 1–3 month trial for persistent first-step pain. Agree how to judge benefit from morning pain and sleep quality. Remove the splint and ask for advice if it causes numbness or worsening pain.</p><p><strong>Ask at your appointment</strong> · How do I find a fit that lets me sleep?</p><div class="refs"><a href="https://doi.org/10.2519/jospt.2023.0303" target="_blank" rel="noopener noreferrer">JOSPT · 2023 ↗</a></div></details><details class="study" data-cat="3" id="study-7"><summary><strong>Shockwave therapy</strong><span>Mixed findings. Review the plan before paying for a course.</span></summary><p>A 2021 BJSM guide supports considering shockwave for slow recovery. In a 200-person trial, radial shockwave added no clear benefit to advice and custom orthoses at six months. The difference in activity pain was −0.02 out of 10. Dutch guidance from 2026 suggests discussing it after at least 12 weeks of education and exercise without benefit.</p><p><strong>Ask at your appointment</strong> · Which type is on offer and when would we stop if it does not help?</p><p class="note">UK guidance from NICE describes inconsistent evidence of benefit for shockwave therapy. It advises special arrangements for clinical oversight, consent and audit or research.</p><div class="refs"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8458083/" target="_blank" rel="noopener noreferrer">BJSM · 2021 ↗</a><a href="https://pubmed.ncbi.nlm.nih.gov/38904119/" target="_blank" rel="noopener noreferrer">BJSM · 2024 ↗</a><a href="https://richtlijnendatabase.nl/richtlijn/fasciopathie_plantaris/shockwave_therapie.html" target="_blank" rel="noopener noreferrer">NL · 2026 ↗</a><a href="https://www.nice.org.uk/guidance/htg200" target="_blank" rel="noopener noreferrer">NICE · HTG200 ↗</a></div></details><details class="study" data-cat="3" id="study-8"><summary><strong>Steroid injection</strong><span>Possible short-term benefit with risks.</span></summary><p>In a 180-person trial, differences between groups fell short of the prespecified threshold for clinical importance. One group received an injection alongside training, advice and a heel cup. Risks include infection, thinning of the fat pad and fascial rupture. Weigh alternatives with a clinician first.</p><p><strong>Ask at your appointment</strong> · What benefit should I expect in a month and what if pain returns?</p><div class="refs"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10579183/" target="_blank" rel="noopener noreferrer">BJSM · 2023 ↗</a><a href="https://richtlijnendatabase.nl/richtlijn/fasciopathie_plantaris/corticostero_den_-_fasciopathie_plantaris.html" target="_blank" rel="noopener noreferrer">NL · 2026 ↗</a></div></details><details class="study" data-cat="3" id="study-9"><summary><strong>Platelet-rich plasma (PRP)</strong><span>Promising findings, unlikely to be a quick fix.</span></summary><p>Across 13 trials with 901 participants, PRP showed no clear early advantage over steroids but better medium-term pain outcomes. That comparison does not tell us how PRP compares with usual care. Dutch guidance suggests discussing PRP only after more than six months of unsuccessful conservative treatment, considering cost and uncertain benefits and risks.</p><p><strong>Ask at your appointment</strong> · What would PRP add to my current care and what is the total cost?</p><p class="note">NICE considers evidence on the effectiveness of autologous blood injections, including PRP, inadequate. UK guidance calls for special arrangements for clinical oversight, consent and audit or research.</p><div class="refs"><a href="https://pubmed.ncbi.nlm.nih.gov/40913486/" target="_blank" rel="noopener noreferrer">PubMed · 40913486 ↗</a><a href="https://richtlijnendatabase.nl/richtlijn/fasciopathie_plantaris/autologe_bloedproducten/plaatjes_rijk_plasma_prp.html" target="_blank" rel="noopener noreferrer">NL · 2026 ↗</a><a href="https://www.nice.org.uk/guidance/htg298" target="_blank" rel="noopener noreferrer">NICE · HTG298 ↗</a></div></details><details class="study" data-cat="3" id="study-10"><summary><strong>Radiofrequency microtenotomy</strong><span>A 2026 study did not establish an advantage.</span></summary><p>Researchers randomised 82 people with persistent symptoms to the procedure or heavy slow resistance training. The analysis included 72. There was no statistically significant difference in pain at six months. One small trial cannot establish equivalence.</p><p><strong>Ask at your appointment</strong> · What would justify an invasive procedure in my case?</p><div class="refs"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13759911/" target="_blank" rel="noopener noreferrer">Sports Medicine – Open · 2026 ↗</a></div></details><details class="method"><summary>How evidence was selected</summary><p>Evidence reviewed 19 December 2026. This selective adult guide draws on NHS advice, JOSPT and Dutch guidelines, systematic reviews and individual randomised trials. It has not been independently reviewed by a clinician. Categories reflect when to consider an option, not evidence grades.</p><p>Check who was studied and for how long. Group averages cannot predict your own response. A lack of statistical difference does not prove that treatments are equivalent.</p></details></section><section id="exercises"><div class="eyebrow">01 / Technique</div><h2>Foot exercises</h2><p class="lead">Choose an exercise. The animation shows one repetition. Tap a stage to pause and study the position. Stop if you feel sharp pain.</p><p class="note">The right foot is an example. Swap sides for left heel pain. Doses are examples. Choose tolerable exercises. You don’t need all five in one session.</p><div id="exerciseHold" hidden><p><span></span></p><a href="#visit">Prepare for a visit →</a></div><div class="exercise-layout" style="margin-top:16px"><aside class="exercise-nav" id="exNav"></aside><article class="panel exercise-main"><div class="ex-top"><div><h3 id="exTitle"></h3><p class="small" id="exGoal"></p></div><button id="speak" aria-pressed="false">🔊 Read aloud</button></div><a class="real" id="demo" target="_blank" rel="noopener"><span>↗</span>Video demonstration · YouTube</a><div class="player"><canvas id="exCanvas" width="1200" height="675" aria-label="Exercise animation"></canvas><video id="exVideo" controls playsinline preload="none" hidden></video></div><div class="chap" id="chap"></div><div class="player-controls" id="animationControls"><button id="exPlay">⏸ Pause</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Playback position"><button id="slow">Speed 1×</button><button id="replay">↺ Restart</button></div><div class="toolbar"><button id="switchVideo">▶ MP4 animation</button><a id="mp4Link" class="small" target="_blank" rel="noopener" hidden>Open MP4 separately</a><a id="videoDownload" class="small" style="align-self:center" download>Save MP4</a></div><p class="small" id="exPhase" aria-live="off"></p><ol class="steps" id="exSteps"></ol><p class="dose" id="exDose"></p><p class="note" id="exCaution"></p><div class="timerbox"><div><small id="timerLabel">Hold timer</small><strong id="timer">00:10</strong><small id="timerHint">Rest between sets.</small></div><div><button class="primary" id="timerStart">Start</button> <button id="timerReset">Reset</button></div></div><div class="actions"><button class="primary" id="markEx">Mark as done</button><button id="nextEx">Next →</button></div><p id="exStatus" class="status" role="status"></p></article></div></section>
@@ -154,6 +170,145 @@ const walkCopy={
 ["Step by step","Free 3D","▶ Play step","Ⅱ Pause","▶ Resume","↻ Replay","Narrate","Mute","Step progress","Speed","Fascia","Contact","Pain area","How the foot moves","Press Play step or choose a phase. Motion is slowed down and arch movement is exaggerated for clarity.","Restart","No voice available for this language","Dotted line shows the unloaded arch","Explore in 3D","How a step works","Rotate freely","Drag to turn the foot. Choose a layer and angle. Return to Step by step for the animation."]]
 }
 ;
+// Right-handed, centimetres. Positions at rest, halfway and full excursion.
+function exerciseMesh(buffer){
+ const [n,count]=new Uint32Array(buffer,0,2),faces=new Uint16Array(buffer,8,count*3),off=8+6*count,colors=new Uint8Array(buffer,off,3*n),poses=new Int16Array(buffer,off+3*n);
+ if(poses.length!==9*n)throw Error('Incomplete exercise mesh');
+ return {n,faces,colors,poses,q:new Float32Array(3*n),norm:new Float32Array(3*n),rgb:new Float32Array(3*n)}
+}
+const cameras=[
+ [[9,0,66,159,1.88,.25],[31,15,72,53,2.23,.17]],
+ [[7,0,84,193,-.20,.08],[-3,0,45,107,-.13,.14]],
+ [[9,0,84,193,-.10,.08],[0,0,44,106,.035,.14]],
+ [[10,0,67,154,.52,.18],[35,0,24,61,.68,.24]],
+ [[5,0,86,196,-.29,.1],[0,0,19,56,-.46,.29]]
+];
+function shadePose(mesh,p,cam,w,h,pix,zbuf){
+ const {n,faces,colors,poses,q,norm,rgb}=mesh,[ox,oy,oz,size,yaw,pitch]=cam;
+ const anchors=[[999,41],[-32,17],[-18,14],[41,41],[0,0]][mesh.id||0];
+ const s=Math.min(h,w*1.14)/size,c=Math.cos(yaw),d=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch);
+ let j=p<.5?0:n*3,u=(2*p-(j?1:0))/150,v=1/150-u;
+ norm.fill(0);pix.fill(0);zbuf.fill(-1e6);
+ for(let i=0;i<n*3;i+=3,j+=3){
+  let x=poses[j]*v+poses[j+n*3]*u-ox,y=poses[j+1]*v+poses[j+n*3+1]*u-oy,z=poses[j+2]*v+poses[j+n*3+2]*u-oz;
+  let depth=x*d-y*c;
+  q[i]=w/2+(x*c+y*d)*s;q[i+1]=h/2-(a*z-b*depth)*s;q[i+2]=(a*depth+b*z)*s;
+ }
+ for(let r=0;r<faces.length;r+=3){
+  let i=3*faces[r],k=3*faces[r+1],l=3*faces[r+2];
+  let x=q[k]-q[i],y=q[k+1]-q[i+1],z=q[k+2]-q[i+2],X=q[l]-q[i],Y=q[l+1]-q[i+1],Z=q[l+2]-q[i+2];
+  let nx=z*Y-y*Z,ny=x*Z-z*X,nz=y*X-x*Y,m=1/Math.sqrt(nx*nx+ny*ny+nz*nz+.000001);
+  nx*=m;ny*=m;nz*=m;
+  norm[i]+=nx;norm[i+1]+=ny;norm[i+2]+=nz;norm[k]+=nx;norm[k+1]+=ny;norm[k+2]+=nz;norm[l]+=nx;norm[l+1]+=ny;norm[l+2]+=nz;
+ }
+ for(let i=0;i<n*3;i+=3){
+  let x=norm[i],y=norm[i+1],z=norm[i+2],m=1/Math.sqrt(x*x+y*y+z*z+.00001);x*=m;y*=m;z*=m;
+  let light=.54+.58*Math.max(0,-x*.47-y*.74+z*.48)+.13*Math.max(0,x*.9-y*.4);
+  let glint=22*Math.pow(Math.max(0,-x*.27-y*.43+z*.86),25)+24*Math.pow(1-Math.max(0,z),3);
+  if(colors[i]===199||colors[i]===120)glint=0;
+  rgb[i]=colors[i]*light+glint;rgb[i+1]=colors[i+1]*light+glint*1.13;rgb[i+2]=colors[i+2]*(light+.035)+glint*1.35
+ }
+ for(let r=0;r<faces.length;r+=3){
+  let i=3*faces[r],k=3*faces[r+1],l=3*faces[r+2];
+  if(d>.32&&(colors[i]===199||colors[i]===250))continue;
+  let x=q[i],y=q[i+1],dx=q[k]-x,dy=q[k+1]-y,ex=q[l]-x,ey=q[l+1]-y,det=dx*ey-dy*ex;
+  if(Math.abs(det)<.0001)continue;
+  let left=Math.max(0,Math.ceil(Math.min(x,q[k],q[l]))),right=Math.min(w-1,Math.floor(Math.max(x,q[k],q[l]))),top=Math.max(0,Math.ceil(Math.min(y,q[k+1],q[l+1]))),bt=Math.min(h-1,Math.floor(Math.max(y,q[k+1],q[l+1])));
+  for(let py=top;py<=bt;py++)for(let px=left;px<=right;px++){
+   let A=((px-x)*ey-(py-y)*ex)/det,B=(dx*(py-y)-dy*(px-x))/det,C=1-A-B;
+   if(A<-.00001||B<-.00001||C<-.00001)continue;
+   let id=py*w+px,z=q[i+2]*C+q[k+2]*A+q[l+2]*B;
+   if(z<zbuf[id])continue;
+   zbuf[id]=z;
+   for(let t=0;t<3;t++)pix[id*4+t]=rgb[i+t]*C+rgb[k+t]*A+rgb[l+t]*B;
+   if(colors[i]===120){
+    const xx=ox+((px-w/2)*c+((py-h/2)*b+z*a)*d)/s,yy=oy+((px-w/2)*d-((py-h/2)*b+z*a)*c)/s;
+    const x0=anchors[yy<0?0:1];
+    let contact=Math.min(1,Math.max(0,1-((xx-x0-6)/16)**2-((Math.abs(yy)-11)/6.5)**2));
+    const shade=1-.42*contact*(mesh.id>=3?1-p*Math.max(0,Math.min(1,(x0+12-xx)/11)):1);
+    pix[4*id]*=shade;pix[4*id+1]*=shade;pix[4*id+2]*=shade
+   }
+   pix[id*4+3]=255
+  }
+ }
+ const radius=Math.max(2,Math.round(s*1.7)),delta=[1,w,w+1,w-1,radius,radius*w,radius*(w+1),radius*(w-1),radius*2,radius*2*w];
+ for(let i=0;i<zbuf.length;i++){
+  if(zbuf[i]<-1e5)continue;
+  let oc=0;
+  for(let t=0;t<delta.length;t++){
+   let step=delta[t],front=zbuf[i+step]-zbuf[i],back=zbuf[i-step]-zbuf[i],len=t<4?1:t<8?radius:radius*2;
+   if(front>0&&front<12*len)oc+=Math.min(1,front/len)*Math.max(0,1-front/(12*len));
+   if(back>0&&back<12*len)oc+=Math.min(1,back/len)*Math.max(0,1-back/(12*len))
+  }
+  let f=1.045-.032*oc;pix[4*i]*=f;pix[4*i+1]*=f;pix[4*i+2]*=f
+ }
+}
+function exerciseStudio(){
+ const el=id=>document.getElementById(id),original=el('exCanvas'),player=original.parentElement;
+ const T={
+ ru:['Общий план','Крупно','Схема','Потяни, чтобы повернуть','Скачать 3D-видео','с','Модель загружается','Не удалось открыть 3D. Доступна схема.','Повернуть влево','Повернуть вправо','3D-модель упражнения'],
+ uk:['Загальний план','Зблизька','Схема','Потягни, щоб повернути','Завантажити 3D-відео','с','Модель завантажується','Не вдалося відкрити 3D. Доступна схема.','Повернути ліворуч','Повернути праворуч','3D-модель вправи'],
+ en:['Full view','Close-up','Diagram','Drag to rotate','Download 3D video','s','Loading model','3D unavailable. Showing the diagram.','Rotate left','Rotate right','3D exercise model']
+ }[lang];
+ const bar=document.createElement('div'),stage=document.createElement('div');
+ bar.id='cameraBar';bar.innerHTML=T.slice(0,3).map((s,j)=>'<button type="button">'+(j===0?'3D · ':'')+s+'</button>').join('');
+ player.before(bar);
+ stage.id='motionStage';stage.innerHTML=`<div class="motionCaption"><small id="motionPhase"></small><strong id="motionCue"></strong><div><b id="motionSeconds"></b><div class="meter3"><i></i></div></div></div><div class="motionPhoto"><canvas id="poseCanvas" tabindex="0" aria-label="${T[10]}"></canvas><div class="rotateBar"><button aria-label="${T[8]}">↶</button><span>${T[3]}</span><button aria-label="${T[9]}">↷</button></div></div>`;
+ player.append(stage);
+ const canvas=el('poseCanvas'),ctx=canvas.getContext('2d'),link=document.createElement('a'),notice=document.createElement('small');
+ link.textContent='↓ '+T[4];link.className='small';link.style.alignSelf='center';el('videoDownload').after(link);bar.after(notice);
+ let index=-1,view=0,camera,mesh,cache=[],pic,depth,latest=null,rf=0,lastP=-1,drag=null;
+ function paint(){
+  rf=0;if(!mesh||stage.hidden||!latest)return;
+  const width=canvas.clientWidth,height=canvas.clientHeight;if(!width||!height)return;
+  const scale=Math.min(1.75,devicePixelRatio||1,760/Math.max(width,height));
+  const w=Math.round(width*scale),h=Math.round(height*scale);
+  if(!pic||canvas.width!==w||canvas.height!==h){
+   canvas.width=w;canvas.height=h;pic=ctx.createImageData(w,h);depth=new Float32Array(w*h)
+  }
+  shadePose(mesh,latest.p,camera,w,h,pic.data,depth);ctx.putImageData(pic,0,0);lastP=latest.p
+ }
+ function request(){if(!rf)rf=requestAnimationFrame(paint)}
+ function sync(){
+  const video=!el('exVideo').hidden;
+  bar.hidden=video;stage.hidden=video||!mesh||view===2;original.hidden=video||!stage.hidden;
+  Array.from(bar.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===view)));
+  if(!stage.hidden)request()
+ }
+ function setView(j){view=j;if(j!==2)camera=cameras[index][j].slice();sync()}
+ async function load(i){
+  index=i;mesh=null;lastP=-1;
+  link.href='blender/exercise-'+(i+1)+'.mp4';link.download='exercise-'+(i+1)+'.mp4';
+  notice.textContent=T[6]+'…';notice.hidden=view===2;setView(view);
+  try{
+   if(!cache[i])cache[i]=fetch('blender/move'+i+'.bin').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(exerciseMesh);
+   const model=await cache[i];if(index!==i)return;
+   mesh=model;mesh.id=i;notice.hidden=true;sync()
+  }catch(e){cache[i]=null;if(index===i){notice.textContent=T[7];notice.hidden=false;sync()}}
+ }
+ Array.from(bar.children).forEach((button,j)=>button.onclick=()=>{setView(j);if(!mesh&&j!==2)load(index)});
+ function turn(y,b=0){camera[4]+=y;camera[5]=Math.max(-.1,Math.min(1.15,camera[5]+b));request()}
+ stage.querySelectorAll('button').forEach((btn,j)=>btn.onclick=()=>turn(j?.34:-.34));
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+ canvas.onpointermove=e=>{if(drag){turn((e.clientX-drag[0])*.011,(e.clientY-drag[1])*.007);drag=[e.clientX,e.clientY]}};
+ canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>drag=null;
+ canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowLeft'?-.18:e.key==='ArrowRight'?.18:0,e.key==='ArrowUp'?.12:e.key==='ArrowDown'?-.12:0)}};
+ new ResizeObserver(request).observe(canvas);new MutationObserver(sync).observe(el('exVideo'),{attributes:true,attributeFilter:['hidden']});
+ return (i,k,p,sec,total,phase,words)=>{
+  if(index!==i)load(i);
+  if(!latest||latest.i!==i||latest.k!==k){
+   el('motionPhase').textContent='0'+(k+1)+' / 04  ·  '+phase;
+   el('motionCue').textContent=words.join(' ')
+  }
+  latest={i,k,p};
+  const label=Math.max(0,Math.ceil(total-sec))+' '+T[5];
+  if(el('motionSeconds').textContent!==label)el('motionSeconds').textContent=label;
+  stage.querySelector('.meter3 i').style.transform='scaleX('+Math.min(1,sec/total)+')';
+  if(lastP!==p)request()
+ }
+}
+
+const showMotion=exerciseStudio();
 let guided=true,walkTime=0,phase=0,slow=false,voiceOn=false,tickTime=null,voiceJob=null,said=-1;
 const W=walkCopy[lang],strings=W[5],smooth=x=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x)));
 function pose(time){
@@ -426,6 +581,8 @@ function drawExercise(i,t){
 let d=times[i],s=t*dur(i),k=0;while(k<3&&s>=d[k])s-=d[k++];
 Array.from($('chap').children).forEach((b,j)=>b.classList.toggle('active',j===k));
 let p=[0,ease(s/d[k]),1,1-ease(s/d[k])][k],blue='#203eff',ink='#101836',grey='#9aaacf',accent='#fa6029',white='#fff';
+showMotion(i,k,p,s,d[k],phases[k],cues[i][k]);
+
 g.save();g.scale(1.5,1.5);function line(a,b,w,c=ink){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
 function dot(a,r,c){g.fillStyle=c;g.beginPath();g.arc(...a,r,0,Math.PI*2);g.fill()}
 function txt(x,y,str,n,c=white){g.fillStyle=c;g.font='bold '+n+'px Arial';g.fillText(str,x,y,322)}
@@ -622,6 +779,8 @@ function drawExercise(i,t){
 let d=times[i],s=t*dur(i),k=0;while(k<3&&s>=d[k])s-=d[k++];
 Array.from($('chap').children).forEach((b,j)=>b.classList.toggle('active',j===k));
 let p=[0,ease(s/d[k]),1,1-ease(s/d[k])][k],blue='#203eff',ink='#101836',grey='#9aaacf',accent='#fa6029',white='#fff';
+showMotion(i,k,p,s,d[k],phases[k],cues[i][k]);
+
 g.save();g.scale(1.5,1.5);function line(a,b,w,c=ink){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
 function dot(a,r,c){g.fillStyle=c;g.beginPath();g.arc(...a,r,0,Math.PI*2);g.fill()}
 function txt(x,y,str,n,c=white){g.fillStyle=c;g.font='bold '+n+'px Arial';g.fillText(str,x,y,322)}
@@ -818,6 +977,8 @@ function drawExercise(i,t){
 let d=times[i],s=t*dur(i),k=0;while(k<3&&s>=d[k])s-=d[k++];
 Array.from($('chap').children).forEach((b,j)=>b.classList.toggle('active',j===k));
 let p=[0,ease(s/d[k]),1,1-ease(s/d[k])][k],blue='#203eff',ink='#101836',grey='#9aaacf',accent='#fa6029',white='#fff';
+showMotion(i,k,p,s,d[k],phases[k],cues[i][k]);
+
 g.save();g.scale(1.5,1.5);function line(a,b,w,c=ink){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
 function dot(a,r,c){g.fillStyle=c;g.beginPath();g.arc(...a,r,0,Math.PI*2);g.fill()}
 function txt(x,y,str,n,c=white){g.fillStyle=c;g.font='bold '+n+'px Arial';g.fillText(str,x,y,322)}
@@ -914,4 +1075,5 @@ document.getElementById('copyLink').onclick=async()=>{try{await navigator.clipbo
 function revealStudy(){if(!location.hash.startsWith('#study-'))return;let d=document.getElementById(location.hash.slice(1));if(d&&d.classList.contains('study')){filters[0].click();d.open=true;d.scrollIntoView({block:'start'})}}
 window.addEventListener('hashchange',revealStudy);revealStudy();
 document.querySelectorAll('#today a[href="#exercises"]').forEach(a=>a.onclick=()=>document.querySelector('#exNav button')?.click());
-document.querySelectorAll('#today a[href="#evidence"],.cover a[href="#evidence"]').forEach(a=>a.onclick=()=>filters[0].click());if(location.hash==='#windlass'){document.getElementById('windlass').click();requestAnimationFrame(()=>document.getElementById('anatomy').scrollIntoView())}</script></body></html>
+document.querySelectorAll('#today a[href="#evidence"],.cover a[href="#evidence"]').forEach(a=>a.onclick=()=>filters[0].click());if(location.hash==='#windlass'){document.getElementById('windlass').click();requestAnimationFrame(()=>document.getElementById('anatomy').scrollIntoView())}if(/^#exercise-[1-5]$/.test(location.hash)){document.getElementById('exNav').children[Number(location.hash.slice(-1))-1].click()}
+</script></body></html>
