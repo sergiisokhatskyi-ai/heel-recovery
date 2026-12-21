@@ -44,6 +44,24 @@ def box(o,r,c):
 def ik(a,b,l,r,hint):
  v=b-a;d=np.linalg.norm(v);u=unit(v);t=(l*l-r*r+d*d)/(2*d)
  return a+t*u+sqrt(max(0,l*l-t*t))*unit(hint-u*(u@hint))
+def roll(a):
+ return np.array([[1,0,0],[0,cos(a),-sin(a)],[0,sin(a),cos(a)]])
+def grip(p,emit=False):
+ # Anchor the palm and bent fingers in the same MTP frame as the distal toe mesh.
+ center=A(32,21.1,81.8)
+ heel=A(32,21,65.5)
+ def move(v):
+  return ((v-A(0,.61,.31)-center)@roll(.57*p).T+center-heel)@roll(.115*p).T+heel
+ w=A(32,28.6,83.5)
+ if not emit:return move(w)
+ def pt(x,y,z):return A(x,y,z+4.5)
+ tube([move(q) for q in [w+Y*.65-Z*.55,w,pt(32,26.3,80),pt(32,25.25,81.7),pt(32,24.85,83),pt(32,24.6,83.85)]],[1.85,2.2,2.0,1.94,1.58,1.18],[2.25,2.58,3.45,3.95,3.9,3.45],skin,X)
+ for x,z in [(29.15,84.25),(31.18,84.22),(33.15,83.34),(35.04,81.92)]:
+  path=[pt(x,24.9,82.8),pt(x,24.05,z+.35),pt(x,22.35,z+1.18),pt(x,20.22,z+.95),pt(x,19.32,z-.55),pt(x,19.1,z-1.57),pt(x,19.14,z-1.84)]
+  tube(move(np.array(path)),[.94,.95,.87,.81,.76,.62,.35],[.94,.97,.94,.87,.8,.68,.38],skin,X,14)
+  ball(move(pt(x,18.52,z-1.14)),[.49,.14,.62],nail,roll(.685*p),10)
+ thumb=[pt(30,26.7,80),pt(27.5,25.1,80.4),pt(26.6,23.6,81.2),pt(26.38,21.4,82.1),pt(26.58,20.85,82.3)]
+ tube(move(np.array(thumb)),[1.43,1.39,1.1,.9,.4],[1.34,1.22,1.08,.9,.38],skin,Z)
 def makefoot(o,side,angle,toe,across,knee):
  # MTP pivot keeps the forefoot planted
  v=np.stack([foot[:,2]*10,(foot[:,0]+2.2)*-side*10,(foot[:,1]+7.448)*10],1)
@@ -55,6 +73,10 @@ def makefoot(o,side,angle,toe,across,knee):
  up=unit(knee-o);scale=smooth((v[:,2]-.5)/5)[:,None]
  a=o+v@R.T+scale*v[:,2,None]*(up-R[:,2])
  a+=scale*(v[:,0,None]*(-.14)*R[:,0]+v[:,1,None]*(-.15)*R[:,1])
+ if across:
+  hinge=o+A(0,5,-4)
+  flex=smooth((a[:,2]-o[2])/11)[:,None]
+  a+=flex*((a-hinge)@roll(.115*progress).T-(a-hinge))
  add(a,ff if side<0 else ff[:,::-1],skin)
 def leg(hip,knee,ankle,side,across):
  d=unit(knee-hip);e=unit(ankle-knee)
@@ -96,7 +118,7 @@ def torso(hip,lean):
  face(pt(56,2),rot(lean+(.33 if i==0 else -.06)))
  return pt(45)
 def arm(s,w,side):
- e=ik(s,w,29,25.5,-Z+side*Y*.52-X*.22)
+ e=ik(s,w,29,25.5,(X*1.8-Y*.1 if side<0 else Y*.9-Z*.6+X*.7) if i==0 else -Z+side*Y*.52-X*.22)
  a=unit(e-s);b=unit(w-e);ref=unit(np.cross(a,b))
  tube([s,a*12+s,e-6*a,e-2*a,e,e+4*b,e+8*b,e+15*b,w-2*b,w],[5.65,5.1,4,3.67,3.6,4.2,4.12,3.27,2.59,2.47],[5.4,4.75,3.68,3.52,3.5,3.87,3.78,3,2.36,2.35],skin,ref)
  tube([s+a*t for t in [-6,-5,-2,2,7,14,15]],[2.8,5,6.42,6.68,6.4,5.64,5.72],[2.9,5.3,6.4,6.6,6.3,5.66,5.71],top,ref,24)
@@ -118,7 +140,8 @@ def hand(w,d,n,side,bend):
  m=side
  tube([w+d*2+u*m*1.7,w+d*4+u*m*4+n*.8,w+d*6+u*m*5.25+n*1.75,w+d*8+u*m*5.8+n*2.3,w+d*8.6+u*m*5.8+n*2.3],[1.65,1.44,1.14,1,.34],[1.5,1.35,1.1,.93,.35],skin,u,10)
 def pose(ex,p):
- global shapes,i
+ global shapes,i,progress
+ progress=p
  i=ex;shapes=[]
  seated=i in (0,3)
  wallx=59 if i==1 else 50 if i==2 else 45
@@ -146,7 +169,7 @@ def pose(ex,p):
   ankle=A(x,side*11,7.19)+(rot(angle)-np.eye(3))@A(-12.3,0,5.1)
   toe=angle+(.48 if i==4 else 0)
   h=hip+side*9.8*Y
-  if across:ankle=A(32,16,65);k=A(32,-24,61);toe=.54*p
+  if across:ankle=A(32,16,69.5);k=A(32,-24,63);toe=.57*p
   elif seated:k=A(41,side*11,48.6+ankle[2]-7.19)
   elif i==1 and side<0:k=h+(ankle-h)*.51
   else:k=ik(h,ankle,41.5,40.5,X)
@@ -154,11 +177,14 @@ def pose(ex,p):
   shoulder=s+side*17*Y
   if i==0:
    if side==1:
-    w=A(32,24.7-2*p,73.6);d=A(0,-.12-.45*p,1);n=unit(A(0,-1,-.12-.45*p));bend=1.55
-   else:w=A(29,9,58.5);d=Y;n=Z;bend=1.05
+    w=grip(p);arm(shoulder,w,side);grip(p,True);continue
+   else:w=A(41.31,18.8,62.30);d=-X;n=Z;bend=.69
   elif i==3:w=A(21,side*12,k[2]+9);d=X;n=-Z;bend=.24
   else:w=A(wallx-2.03,side*17,128 if i!=4 else 130);d=Z;n=X;bend=.04
   arm(shoulder,w,side);hand(w,d,n,side,bend)
+  if i==0 and side==-1:
+   palm=shapes[-10][0]
+   palm[:,2]+=1.14*smooth((40.6-palm[:,0])/4)
  return shapes
 def export(i):
  poses=[pose(i,t) for t in [0,.5,1]]

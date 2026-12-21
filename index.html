@@ -177,7 +177,7 @@ function exerciseMesh(buffer){
  return {n,faces,colors,poses,q:new Float32Array(3*n),norm:new Float32Array(3*n),rgb:new Float32Array(3*n)}
 }
 const cameras=[
- [[9,0,66,159,1.88,.25],[31,15,72,53,2.23,.17]],
+ [[9,0,66,163,1.89,.19],[32,16,75,46,1.97,.12]],
  [[7,0,84,193,-.20,.08],[-3,0,45,107,-.13,.14]],
  [[9,0,84,193,-.10,.08],[0,0,44,106,.035,.14]],
  [[10,0,67,154,.52,.18],[35,0,24,61,.68,.24]],
@@ -257,7 +257,7 @@ function exerciseStudio(){
  player.append(stage);
  const canvas=el('poseCanvas'),ctx=canvas.getContext('2d'),link=document.createElement('a'),notice=document.createElement('small');
  link.textContent='↓ '+T[4];link.className='small';link.style.alignSelf='center';el('videoDownload').after(link);bar.after(notice);
- let index=-1,view=0,camera,mesh,cache=[],pic,depth,latest=null,rf=0,lastP=-1,drag=null;
+ let index=-1,view=new URL(location.href).searchParams.get("view")==="detail"?1:0,camera,mesh,cache=[],pic,depth,latest=null,rf=0,lastP=-1,drag=null;
  function paint(){
   rf=0;if(!mesh||stage.hidden||!latest)return;
   const width=canvas.clientWidth,height=canvas.clientHeight;if(!width||!height)return;
@@ -278,10 +278,10 @@ function exerciseStudio(){
  function setView(j){view=j;if(j!==2)camera=cameras[index][j].slice();sync()}
  async function load(i){
   index=i;mesh=null;lastP=-1;
-  link.href='blender/exercise-'+(i+1)+'.mp4';link.download='exercise-'+(i+1)+'.mp4';
+  link.href='blender/exercise-'+(i+1)+'.mp4'+(i===0?'?v=6b71f2be':'');link.download='exercise-'+(i+1)+'.mp4';
   notice.textContent=T[6]+'…';notice.hidden=view===2;setView(view);
   try{
-   if(!cache[i])cache[i]=fetch('blender/move'+i+'.bin').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(exerciseMesh);
+   if(!cache[i])cache[i]=fetch('blender/move'+i+'.bin'+(i===0?'?v=6b71f2be':'')).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(exerciseMesh);
    const model=await cache[i];if(index!==i)return;
    mesh=model;mesh.id=i;notice.hidden=true;sync()
   }catch(e){cache[i]=null;if(index===i){notice.textContent=T[7];notice.hidden=false;sync()}}
